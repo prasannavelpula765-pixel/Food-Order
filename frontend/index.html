@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#28a745">
+  <title>SR Homes Foods</title>
+  <link rel="stylesheet" href="index.css"> <!-- CSS file -->
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <h1>🍴 SR Homes Foods!</h1>
+    <ul>
+      <li><a href="#home">#Home</a></li>
+      <li><a href="#menu">#Menu</a></li>
+      <li><a href="#cart">#Cart</a></li>
+      <li><a href="#booking">#Booking</a></li>
+    </ul>
+  </nav>
+
+  <!-- Home Section -->
+  <section id="home">
+    <h2>Welcome to SR Homes Foods</h2><br>
+    <p>Order your favorite food online!</p>
+  </section>
+
+  <h2 class="menu"> Menu</h2>
+
+
+  <!-- Menu Section -->
+  <section id="menu">
+    <div class="item1">
+      <img class="img1" src="mutton.jpg">
+      <h3>Mutton - ₹250</h3>
+      <button onclick="addToCart('Mutton',250)">Add to Cart</button>
+    </div>
+    <div class="item2">
+      <img class="img1" src="egg.jpg">
+      <h3>Egg - ₹50</h3>
+      <button onclick="addToCart('Egg',50)">Add to Cart</button>
+    </div>
+    <div class="item3">
+            <img class="img1" src="chiken.avif">
+      <h3>Chicken - ₹150</h3>
+      <button onclick="addToCart('Chicken',150)">Add to Cart</button>
+    </div>
+  </section>
+
+  <!-- Cart Section -->
+  <!-- Cart Section -->
+   
+
+
+<section id="cart">
+  <h2>Your Cart</h2>
+  
+  <div class="cart-left">
+    <ul id="cart-items"></ul>
+    <p>Total: ₹<span id="total">0</span></p>
+  </div>
+</section>
+
+<!-- Customer Details Form -->
+<section id="customer-details-section">
+  <h3>Enter Your Details</h3>
+  <form id="customer-details">
+    <label>Name:</label>
+    <input type="text" id="cust-name" placeholder="Name" required>
+
+    <label>Food Items:</label>
+    <input type="text" id="cust-food" placeholder="Items" required>
+
+    <label>Date & Time:</label>
+    <input type="datetime-local" id="cust-datetime" required>
+
+    <label>Delivery Address:</label>
+    <input type="text" id="cust-address" placeholder="Delivery Address" required>
+
+    <label>Pincode:</label>
+    <input type="tel" id="cust-pincode"
+      pattern="[0-9]{6}"
+      maxlength="6"
+      placeholder="Pincode"
+      required
+      inputmode="numeric">
+
+    <label>Mobile Number:</label>
+    <input type="tel" id="cust-mobile"
+           pattern="[0-9]{10}"
+           maxlength="10"
+           placeholder="Enter 10-digit number"
+           required
+           inputmode="numeric">
+
+    <!-- Pay Button -->
+    <button type="button" id="pay-button">Pay with UPI</button>
+  </form>
+</section>
+  <!-- Footer Section -->
+<footer>
+  <p>📍 SR Homes Foods, Plvd Road, Bengaluru, India</p>
+  <p>📞 Contact: +91 8106413016 </p>
+  <p>© 2026 SR Homes foods. All rights reserved.</p>
+</footer>
+<script src="index.js"></script> <!-- JS file -->
+</body>
+</html>

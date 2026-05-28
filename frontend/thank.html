@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#28a745">
+  <title>Thank You</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;   /* Horizontal center */
+      align-items: center;       /* Vertical center */
+      min-height: 100vh;         /* Full screen height */
+      margin: 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      flex-direction: column;    /* Stack messages vertically */
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .thank-message {
+      text-align: center;
+      color: #fff;
+      font-size: 28px;
+      margin: 10px;
+      background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+      font-weight: bold;
+    }
+
+    .thank-message3 {
+      text-align: center;
+      color: #fff;
+      font-size: 18px;
+      margin: 10px;
+      background: rgba(255,255,255,0.1);
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .order-details {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 15px 0;
+      box-shadow: 2px 2px 15px rgba(0,0,0,0.2);
+      display: none;
+    }
+
+    .order-details.show {
+      display: block;
+    }
+
+    .order-details h3 {
+      color: #667eea;
+      margin-top: 0;
+      border-bottom: 2px solid #667eea;
+      padding-bottom: 10px;
+    }
+
+    .order-details p {
+      margin: 8px 0;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .order-details strong {
+      color: #333;
+      min-width: 100px;
+      display: inline-block;
+    }
+
+    .status-badge {
+      display: inline-block;
+      background: #28a745;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+
+    .loading {
+      text-align: center;
+      color: white;
+      font-size: 14px;
+      margin: 10px;
+    }
+
+    .home-button {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      padding: 12px 30px;
+      background: white;
+      color: #667eea;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .home-button:hover {
+      background: #f0f0f0;
+    }
+  </style>
+</head>
+  
+<body>
+  <div class="container">
+    <h1 class="thank-message">✅ Thank You for Ordering!</h1>
+    <h3 class="thank-message3">Your Order is Confirmed.</h3>
+    
+    <div class="loading" id="loading">Loading your order details...</div>
+
+  <div class="order-details" id="order-details">
+  <h3>📋 Your Order Details</h3>
+  <p><strong>Name:</strong> <span id="detail-name">-</span></p>
+  <p><strong>Items:</strong> <span id="detail-food">-</span></p>
+  <p><strong>Date & Time:</strong> <span id="detail-datetime">-</span></p>
+  <p><strong>Total Amount:</strong> ₹<span id="detail-amount">-</span> <span class="status-badge">PAID</span></p>
+  <p><strong>Delivery Address:</strong> <span id="detail-address">-</span></p>
+  <p><strong>Pincode:</strong> <span id="detail-pincode">-</span></p>
+  <p><strong>Transaction ID:</strong> <span id="detail-txn">-</span></p>
+  <p><strong>Mobile:</strong> <span id="detail-mobile">-</span></p>
+
+  <!-- Mobile input removed per request; mobile shown from URL params -->
+
+  <p style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee; color: #666; font-size: 14px;">
+    ✅ Confirmation sent to your mobile number!
+  </p>
+</div>
+
+
+    <a href="index.html" class="home-button">Order Again →</a>
+  </div>
+
+  <script>
+    function loadOrderDetails() {
+      const params = new URLSearchParams(window.location.search);
+      const name = params.get("name") || "";
+      const food = params.get("food") || "";
+      const datetime = params.get("datetime") || "";
+      const amount = params.get("amount") || "0";
+      const mobile = params.get("mobile") || "";
+      const txn = params.get("txn") || "";
+      const address = params.get("address") || "";
+      const pincode = params.get("pincode") || "";
+      // Hide loading and show details
+      const loadingEl = document.getElementById("loading");
+      const detailsEl = document.getElementById("order-details");
+      
+      if (loadingEl) loadingEl.style.display = "none";
+
+      // Populate details
+      if (document.getElementById("detail-name")) {
+        document.getElementById("detail-name").textContent = name;
+        document.getElementById("detail-food").textContent = food;
+        document.getElementById("detail-datetime").textContent = datetime;
+        document.getElementById("detail-amount").textContent = amount;
+        document.getElementById("detail-address").textContent = address || "Not provided";
+        document.getElementById("detail-pincode").textContent = pincode || "-";
+        document.getElementById("detail-txn").textContent = txn;
+        document.getElementById("detail-mobile").textContent = mobile || "Not provided";
+        
+        if (detailsEl) detailsEl.classList.add("show");
+      }
+    }
+
+    // Mobile input and save handler removed per user request
+
+    // Load details when page is ready
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", loadOrderDetails);
+    } else {
+      loadOrderDetails();
+    }
+  </script>
+</body>
+</html>
+
+
+
